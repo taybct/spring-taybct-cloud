@@ -14,7 +14,7 @@ subprojects {
         api project(':spring-taybct-common')
 
         // SpringCloud Openfeign 服务调用（核心依赖）
-        api "org.springframework.cloud:spring-cloud-starter-openfeign:${findProperty('taybct-project.spring-cloud-build.version')}"
+        api "org.springframework.cloud:spring-cloud-starter-openfeign"
         api "io.github.openfeign:feign-httpclient:${findProperty('taybct-project.feign-httpclient.version')}"
         api "io.github.openfeign:feign-okhttp:${findProperty('taybct-project.feign-okhttp.version')}"
 

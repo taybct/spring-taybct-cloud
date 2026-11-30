@@ -76,7 +76,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-gateway-server-webflux</artifactId>
-            <version>${spring-cloud-build.version}</version>
         </dependency>
 
         <!--因为 spring-cloud-gateway-server-webflux 里面的 spring-boot-starter-webflux 是 <optional>true</optional> 可选的，依赖没进来，需要自己再引入-->
@@ -113,7 +112,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-loadbalancer</artifactId>
-            <version>${spring-cloud-build.version}</version>
         </dependency>
 
         <!-- SpringCloud Alibaba Nacos -->

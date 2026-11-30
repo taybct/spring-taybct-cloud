@@ -75,7 +75,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
-            <version>${spring-cloud-build.version}</version>
         </dependency>
         <dependency>
             <groupId>io.github.openfeign</groupId>

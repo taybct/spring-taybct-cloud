@@ -12,7 +12,7 @@ dependencies {
     api ('io.github.taybct:spring-taybct-tool-launch')
 
     // SpringCloud Gateway WebFlux（核心依赖）
-    api "org.springframework.cloud:spring-cloud-gateway-server-webflux:${findProperty('taybct-project.spring-cloud-build.version')}"
+    api "org.springframework.cloud:spring-cloud-gateway-server-webflux"
 
     // 补充引入 spring-boot-starter-webflux（原注释：因 gateway 依赖中 webflux 为可选，需手动引入）
     api "org.springframework.boot:spring-boot-starter-webflux:${findProperty('taybct-project.spring-boot.version')}"
@@ -24,7 +24,7 @@ dependencies {
     api "org.springframework.security:spring-security-oauth2-jose:${findProperty('taybct-project.spring-security-core.version')}"
 
     //  spring 客户端负载均衡器（核心依赖）
-    api "org.springframework.cloud:spring-cloud-starter-loadbalancer:${findProperty('taybct-project.spring-cloud-build.version')}"
+    api "org.springframework.cloud:spring-cloud-starter-loadbalancer"
 
     // SpringCloud Alibaba Nacos（注册中心 + 配置中心，核心依赖）
     api "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-discovery:${findProperty('taybct-project.spring-cloud-alibaba.version')}"
