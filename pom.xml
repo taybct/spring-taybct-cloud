@@ -62,8 +62,6 @@
         <commons-dbutils.version>1.8.1</commons-dbutils.version>
         <!-- 文件上传工具类 -->
         <commons-fileupload.version>1.6.0</commons-fileupload.version>
-        <!--commons-httpclient-->
-        <commons-httpclient.version>3.1</commons-httpclient.version>
         <!-- io常用工具类 -->
         <commons-io.version>2.20.0</commons-io.version>
         <!--commons-lang3-->

@@ -38,12 +38,12 @@ public class WebSecurityConfigurer {
      * 用户名
      */
     @Value("${spring.boot.admin.username}")
-    private String username = "taybct";
+    private String username;
     /**
      * 密码
      */
     @Value("${spring.boot.admin.password}")
-    private String password = "123654";
+    private String password;
 
     private final AdminServerProperties adminServer;
 
