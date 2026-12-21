@@ -56,6 +56,7 @@
         <module>spring-taybct-module-scheduling</module>
         <module>spring-taybct-module-lf</module>
         <module>spring-taybct-module-online-doc</module>
+        <module>spring-taybct-module-business</module>
     </modules>
 
     <properties>
