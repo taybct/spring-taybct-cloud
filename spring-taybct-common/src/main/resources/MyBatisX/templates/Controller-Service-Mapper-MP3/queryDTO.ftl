@@ -43,7 +43,19 @@ public class ${tableClass.shortClassName}QueryDTO implements Serializable, Model
     @Serial
     private static final long serialVersionUID = 1L;
 
+<#assign queryPkFields = []>
 <#list tableClass.pkFields as field>
+    <#if field.shortTypeName != "Object">
+        <#assign queryPkFields = queryPkFields + [field]>
+    </#if>
+</#list>
+<#assign queryFields = []>
+<#list tableClass.baseBlobFields as field>
+    <#if field.shortTypeName != "Object">
+        <#assign queryFields = queryFields + [field]>
+    </#if>
+</#list>
+<#list queryPkFields as field>
     /**
      * ${field.remark!}
      */
@@ -57,7 +69,7 @@ public class ${tableClass.shortClassName}QueryDTO implements Serializable, Model
     private Collection<${field.shortTypeName}> ${field.fieldName}Selection;
 </#list>
 
-<#list tableClass.baseBlobFields as field>
+<#list queryFields as field>
     <#if field.jdbcType=="TIMESTAMP">
     /**
      * ${field.remark!}（时间范围开始）

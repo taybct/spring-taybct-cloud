@@ -3,6 +3,7 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="${mapperInterface.packageName}.${baseInfo.fileName}">
+<#assign excludeBaseColumns = ["id", "create_user", "create_time", "update_user", "update_time", "is_deleted", "unique_key"]>
 
     <resultMap id="BaseResultMap" type="${tableClass.fullClassName}">
         <#list tableClass.pkFields as field>
@@ -52,9 +53,11 @@
         update <include refid="Base_Table_Name"/>
         <set>
         <#list tableClass.baseBlobFields as field>
+            <#if !excludeBaseColumns?seq_contains(field.columnName)>
             <if test="mo.bean.${field.fieldName} != null">
                 ,${field.columnName} = ${'#'}{mo.bean.${field.fieldName},jdbcType=${field.jdbcType}}
             </if>
+            </#if>
         </#list>
         </set>
         <where>
@@ -142,6 +145,7 @@
     <!--对象参数查询条件-->
     <sql id="DTO_Condition">
         <#list tableClass.pkFields as field>
+        <#if field.shortTypeName != "Object">
         <!--${field.remark!}-->
         <if test="mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName} != null<#if field.jdbcType=="VARCHAR"> and mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName} != ''</#if>">
             and ${tableClass.tableName}.${field.columnName} = ${r'#'}{mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName}}
@@ -153,8 +157,10 @@
                 ${r'#'}{id}
             </foreach>
         </if>
+        </#if>
         </#list>
         <#list tableClass.baseBlobFields as field>
+        <#if field.shortTypeName != "Object">
         <!--${field.remark!}-->
         <#if field.jdbcType=="TIMESTAMP" || field.jdbcType=="DATE" >
         <if test="mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName}_ge != null">
@@ -167,6 +173,7 @@
         <if test="mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName} != null<#if field.jdbcType=="VARCHAR"> and mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName} != ''</#if>">
             and ${tableClass.tableName}.${field.columnName} = ${r'#'}{mo.params.${tableClass.shortClassName?uncap_first}QueryDTO.${field.fieldName}}
         </if>
+        </#if>
         </#if>
         </#list>
     </sql>

@@ -44,7 +44,14 @@ public class ${tableClass.shortClassName}ImpDTO implements Serializable, ModelCo
     @ExcelIgnore
     private static final long serialVersionUID = 1L;
 
+<#assign excludeBaseColumns = ["id", "create_user", "create_time", "update_user", "update_time", "is_deleted", "unique_key"]>
+<#assign impFields = []>
 <#list tableClass.baseBlobFields as field>
+    <#if !excludeBaseColumns?seq_contains(field.columnName)>
+        <#assign impFields = impFields + [field]>
+    </#if>
+</#list>
+<#list impFields as field>
     /**
      * ${field.remark!}
      */<#if !field.nullable><#if field.jdbcType=="VARCHAR">${"\n    "}@NotBlank(message="[${field.remark!}]不能为空")<#else>${"\n    "}@NotNull(message="[${field.remark!}]不能为空")</#if></#if><#if field.jdbcType=="VARCHAR"&&field.columnLength gt 0>${"\n    "}@Size(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")${"\n    "}@Length(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")</#if>

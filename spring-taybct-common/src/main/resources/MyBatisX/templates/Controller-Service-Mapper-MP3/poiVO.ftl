@@ -43,7 +43,19 @@ public class ${tableClass.shortClassName}ExpVO implements Serializable {
     @ExcelIgnore
     private static final long serialVersionUID = 1L;
 
+<#assign expPkFields = []>
 <#list tableClass.pkFields as field>
+    <#if field.shortTypeName != "Object">
+        <#assign expPkFields = expPkFields + [field]>
+    </#if>
+</#list>
+<#assign expFields = []>
+<#list tableClass.baseBlobFields as field>
+    <#if field.shortTypeName != "Object">
+        <#assign expFields = expFields + [field]>
+    </#if>
+</#list>
+<#list expPkFields as field>
     /**
      * ${field.remark!}
      */
@@ -51,7 +63,7 @@ public class ${tableClass.shortClassName}ExpVO implements Serializable {
     private ${field.shortTypeName} ${field.fieldName};
 </#list>
 
-<#list tableClass.baseBlobFields as field>
+<#list expFields as field>
     /**
      * ${field.remark!}
      */

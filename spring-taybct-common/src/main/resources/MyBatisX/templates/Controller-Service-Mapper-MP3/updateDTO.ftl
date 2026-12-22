@@ -44,7 +44,20 @@ public class ${tableClass.shortClassName}UpdateDTO implements Serializable, Mode
     @Serial
     private static final long serialVersionUID = 1L;
 
+<#assign excludeBaseColumns = ["id", "create_user", "create_time", "update_user", "update_time", "is_deleted", "unique_key"]>
+<#assign updatePkFields = []>
 <#list tableClass.pkFields as field>
+    <#if !excludeBaseColumns?seq_contains(field.columnName)>
+        <#assign updatePkFields = updatePkFields + [field]>
+    </#if>
+</#list>
+<#assign updateFields = []>
+<#list tableClass.baseBlobFields as field>
+    <#if !excludeBaseColumns?seq_contains(field.columnName)>
+        <#assign updateFields = updateFields + [field]>
+    </#if>
+</#list>
+<#list updatePkFields as field>
     /**
      * ${field.remark!}
      */<#if !field.nullable><#if field.jdbcType=="VARCHAR">${"\n    "}@NotBlank(message="[${field.remark!}]不能为空")<#else>${"\n    "}@NotNull(message="[${field.remark!}]不能为空")</#if></#if><#if field.jdbcType=="VARCHAR"&&field.columnLength gt 0>${"\n    "}@Size(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")${"\n    "}@Length(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")</#if>
@@ -52,7 +65,7 @@ public class ${tableClass.shortClassName}UpdateDTO implements Serializable, Mode
     private ${field.shortTypeName} ${field.fieldName};
 </#list>
 
-<#list tableClass.baseBlobFields as field>
+<#list updateFields as field>
     /**
      * ${field.remark!}
      */<#if !field.nullable><#if field.jdbcType=="VARCHAR">${"\n    "}@NotBlank(message="[${field.remark!}]不能为空")<#else>${"\n    "}@NotNull(message="[${field.remark!}]不能为空")</#if></#if><#if field.jdbcType=="VARCHAR"&&field.columnLength gt 0>${"\n    "}@Size(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")${"\n    "}@Length(max= ${field.columnLength?c},message="[${field.remark!}]长度不能超过${field.columnLength?c}")</#if>
