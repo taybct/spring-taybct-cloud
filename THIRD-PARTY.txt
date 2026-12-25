@@ -1,5 +1,5 @@
 
-Lists of 411 third-party dependencies.
+Lists of 410 third-party dependencies.
      (EPL-2.0) (LGPL-2.1-only) Logback Classic Module (ch.qos.logback:logback-classic:1.5.34 - http://logback.qos.ch/logback-classic)
      (EPL-2.0) (LGPL-2.1-only) Logback Core Module (ch.qos.logback:logback-core:1.5.34 - http://logback.qos.ch/logback-core)
      (The Apache License, Version 2.0) easypoi-annotation (cn.afterturn:easypoi-annotation:4.5.0 - http://www.wupaas.com/easypoi-annotation/)
@@ -48,9 +48,9 @@ Lists of 411 third-party dependencies.
      (Apache License, Version 2.0) nacos-log4j2-adapter 3.1.0 (com.alibaba.nacos:nacos-log4j2-adapter:3.1.0 - https://nacos.io)
      (Apache License, Version 2.0) nacos-logback-adapter-12 3.1.0 (com.alibaba.nacos:nacos-logback-adapter-12:3.1.0 - https://nacos.io)
      (The Apache License, Version 2.0) aliyun-java-core (com.aliyun:aliyun-java-core:0.2.11-beta - http://www.aliyun.com/aliyun-java-core)
-     (Unknown license) aliyun-java-sdk-core (com.aliyun:aliyun-java-sdk-core:4.5.10 - http://www.aliyun.com)
-     (Unknown license) aliyun-java-sdk-kms (com.aliyun:aliyun-java-sdk-kms:2.11.0 - http://www.aliyun.com)
-     (Unknown license) aliyun-java-sdk-ram (com.aliyun:aliyun-java-sdk-ram:3.1.0 - http://www.aliyun.com)
+     (The Apache License, Version 2.0) aliyun-java-sdk-core (com.aliyun:aliyun-java-sdk-core:4.5.10 - http://www.aliyun.com)
+     (The Apache License, Version 2.0) aliyun-java-sdk-kms (com.aliyun:aliyun-java-sdk-kms:2.11.0 - http://www.aliyun.com)
+     (The Apache License, Version 2.0) aliyun-java-sdk-ram (com.aliyun:aliyun-java-sdk-ram:3.1.0 - http://www.aliyun.com)
      (The Apache License, Version 2.0) java-trace-api (com.aliyun:java-trace-api:0.2.11-beta - http://www.aliyun.com/java-trace-api)
      (The Apache License, Version 2.0) Aliyun OSS SDK for Java (com.aliyun.oss:aliyun-sdk-oss:3.18.3 - http://www.aliyun.com/product/oss)
      (Apache License, Version 2.0) dynamic-datasource-creator (com.baomidou:dynamic-datasource-creator:4.3.1 - https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/dynamic-datasource-creator)
@@ -131,7 +131,6 @@ Lists of 411 third-party dependencies.
      (The Apache Software License, Version 2.0) Feign Forms Extension for Spring (io.github.openfeign:feign-form-spring:13.6.1 - https://github.com/openfeign/feign/feign-form-spring)
      (The Apache Software License, Version 2.0) Feign Apache HttpClient (io.github.openfeign:feign-httpclient:13.6 - https://github.com/openfeign/feign/feign-httpclient)
      (The Apache Software License, Version 2.0) Feign OkHttp (io.github.openfeign:feign-okhttp:13.6 - https://github.com/openfeign/feign/feign-okhttp)
-     (The Apache Software License, Version 2.0) Feign OkHttp (io.github.openfeign:feign-okhttp:13.6.1 - https://github.com/openfeign/feign/feign-okhttp)
      (The Apache Software License, Version 2.0) Feign SLF4J (io.github.openfeign:feign-slf4j:13.6.1 - https://github.com/openfeign/feign/feign-slf4j)
      (MIT) Lettuce (io.lettuce:lettuce-core:6.6.0.RELEASE - https://github.com/redis/lettuce)
      (The Apache Software License, Version 2.0) micrometer-commons (io.micrometer:micrometer-commons:1.15.12 - https://github.com/micrometer-metrics/micrometer)
