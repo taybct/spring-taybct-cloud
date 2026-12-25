@@ -31,20 +31,11 @@ ONLY_GRADLE = {
     "io.spring.dependency-management.version",
     "spring-taybct-tools.version",
 }
-# cloud 仓库特有的属性（tools 侧无）
-ONLY_MAVEN |= {"spring-cloud.version", "spring-cloud-alibaba.version",
-               "spring-boot.version", "spring-boot-admin.version",
-               "dubbo.version", "spring-security-rsa.version",
-               "jxls-core.version", "nacos-client.version",
-               "sentinel-datasource-nacos.version"}
-ONLY_GRADLE |= {"spring-cloud.version", "spring-cloud-alibaba.version",
-                "spring-boot.version", "spring-boot-admin.version",
-                "dubbo.version", "spring-security-rsa.version",
-                "jxls-core.version", "nacos-client.version",
-                "sentinel-datasource-nacos.version"}
+# 依赖版本统一由 spring-taybct-tools-dependencies BOM 管理后，
+# 两侧只保留插件版本、构建属性与框架版本，不再有"仓库特有的第三方版本"白名单。
+# 若新增仅单侧存在的属性，再按需加回 ONLY_MAVEN / ONLY_GRADLE。
 
-# cloud 侧 Maven 与 Gradle 属性名不同的映射: Maven名 -> Gradle名
-# (例: cloud Maven=spring-security-core.version, Gradle 同名; tools Maven=spring-security-crypto.version)
+# Maven 与 Gradle 属性名不同的映射: Maven名 -> Gradle名
 NAME_ALIAS = {}
 
 

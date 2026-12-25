@@ -1,0 +1,12 @@
+{
+  "schema": "taybct-bundled-keys/1",
+  "note": "脚手架随附的公开默认证书/密钥指纹（sha256）。首次 init 检测到仍命中这些指纹会自动调用 GenKeys#rotate 轮换；请勿把真实生产密钥放入模板。",
+  "resourceDir": "spring-taybct-cloud/spring-taybct-common/src/main/resources",
+  "files": {
+    "jwt.jks": "7ea9416e4aba37ef9be540a03871ca9d009827e2c99a5ad388d548530eab24dd",
+    "rsa.jks": "ca9117643479d0810e248c07095ab2e87b7287b5803eddb46fb7d22bf9864efa",
+    "sm2.jks": "45c1499cfbb0f65667efcde21576c29829ed87518dda67be75cd5b2bcfebb34f",
+    "sm3.key": "7634526090e4c58223ece8a96dd44117017c903aad1b883d4d26944f0c135c35",
+    "sm4.key": "2b2713f8e67463b1a824c766d5e5b4df2671a74cf0476386d53cd90aa799277b"
+  }
+}

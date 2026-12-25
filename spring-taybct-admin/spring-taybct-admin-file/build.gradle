@@ -17,19 +17,19 @@ dependencies {
     }
 
     // mybatis-plus 依赖配置（核心依赖）
-    api "com.baomidou:mybatis-plus-spring-boot3-starter:${findProperty('taybct-project.mybatis-plus.version')}"
+    api "com.baomidou:mybatis-plus-spring-boot3-starter"
 
     // 数据库驱动（核心依赖）
-    api "org.postgresql:postgresql:${findProperty('taybct-project.postgresql.version')}"
-    api "com.mysql:mysql-connector-j:${findProperty('taybct-project.mysql-connector-j.version')}"
-    api "com.oracle.database.jdbc:ojdbc11:${findProperty('taybct-project.ojdbc.version')}"
-    api "com.oracle.database.nls:orai18n:${findProperty('taybct-project.orai18n.version')}"
+    api "org.postgresql:postgresql"
+    api "com.mysql:mysql-connector-j"
+    api "com.oracle.database.jdbc:ojdbc11"
+    api "com.oracle.database.nls:orai18n"
     // sqlite-jdbc（原配置无版本号，直接引用）
     api "org.xerial:sqlite-jdbc"
 
     // 连接池与多数据源（核心依赖）
-    api "com.alibaba:druid-spring-boot-3-starter:${findProperty('taybct-project.druid.version')}"
-    api "com.baomidou:dynamic-datasource-spring-boot3-starter:${findProperty('taybct-project.dynamic-datasource.version')}"
+    api "com.alibaba:druid-spring-boot-3-starter"
+    api "com.baomidou:dynamic-datasource-spring-boot3-starter"
 
     // 安全工具（内部模块，核心依赖）
     api ('io.github.taybct:spring-taybct-tool-security')
@@ -38,31 +38,31 @@ dependencies {
     api project(':spring-taybct-common')
 
     // rabbit-mq（核心依赖）
-    api "org.springframework.boot:spring-boot-starter-amqp:${findProperty('taybct-project.spring-boot.version')}"
+    api "org.springframework.boot:spring-boot-starter-amqp"
 
     // Excel 操作相关（核心依赖）
     // easyexcel poi 操作导入导出 excel
-    api "com.alibaba:easyexcel:${findProperty('taybct-project.easyexcel.version')}"
+    api "com.alibaba:easyexcel"
     // easypoi的支持
-    api "cn.afterturn:easypoi-base:${findProperty('taybct-project.easypoi.version')}"
-    api "cn.afterturn:easypoi-web:${findProperty('taybct-project.easypoi.version')}"
-    api "cn.afterturn:easypoi-annotation:${findProperty('taybct-project.easypoi.version')}"
+    api "cn.afterturn:easypoi-base"
+    api "cn.afterturn:easypoi-web"
+    api "cn.afterturn:easypoi-annotation"
 
     // 任务调度（内部模块，核心依赖，用于清除刷新 token 超时的鉴权）
     api ('io.github.taybct:spring-taybct-tool-scheduling')
 
     // Redis（核心依赖）
-    api "org.springframework.boot:spring-boot-starter-data-redis:${findProperty('taybct-project.spring-boot.version')}"
+    api "org.springframework.boot:spring-boot-starter-data-redis"
 
     // API 文档相关（核心依赖）
     // knife4j 集成 springdoc-openapi（修复兼容 springdoc-openapi 2.7.x 以上版本）
-    api "io.github.mangocrisp:knife4j-openapi3-jakarta-spring-boot-starter:${findProperty('taybct-project.knife4j-fix.version')}"
+    api "io.github.mangocrisp:knife4j-openapi3-jakarta-spring-boot-starter"
     // springdoc-openapi 核心依赖（包含 OpenAPI 3 规范生成和 Swagger UI）
-    api "org.springdoc:springdoc-openapi-starter-webmvc-ui:${findProperty('taybct-project.springdoc-openapi.version')}"
+    api "org.springdoc:springdoc-openapi-starter-webmvc-ui"
 
     // 监控相关（核心依赖）
     // SpringBoot Actuator 端点通过 JMX 和HTTP 公开暴露给外界访问
-    api "org.springframework.boot:spring-boot-starter-actuator:${findProperty('taybct-project.spring-boot.version')}"
+    api "org.springframework.boot:spring-boot-starter-actuator"
     // SpringBoot Admin Client 客户端
-    api "de.codecentric:spring-boot-admin-starter-client:${findProperty('taybct-project.spring-boot-admin.version')}"
+    api "de.codecentric:spring-boot-admin-starter-client"
 }

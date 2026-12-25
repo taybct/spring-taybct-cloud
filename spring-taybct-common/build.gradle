@@ -5,11 +5,11 @@ dependencies {
     api ('io.github.taybct:spring-taybct-tool-core')  // 替换为实际内部模块路径（例：':tools:spring-taybct-tool-core'）
 
     // rabbit-mq（optional=true + scope=provided，对应 compileOnly，仅编译时生效）
-    compileOnly "org.springframework.boot:spring-boot-starter-amqp:${findProperty('taybct-project.spring-boot.version')}"
+    compileOnly "org.springframework.boot:spring-boot-starter-amqp"
 
     // Redis（optional=true + scope=provided，对应 compileOnly，仅编译时生效）
-    compileOnly "org.springframework.boot:spring-boot-starter-data-redis:${findProperty('taybct-project.spring-boot.version')}"
+    compileOnly "org.springframework.boot:spring-boot-starter-data-redis"
 
     // mvc 依赖（optional=true + scope=provided，对应 compileOnly，仅编译时生效）
-    compileOnly "org.springframework:spring-webmvc:${findProperty('taybct-project.spring.version')}"
+    compileOnly "org.springframework:spring-webmvc"
 }
