@@ -54,16 +54,16 @@ OnlyOffice 文档编辑器
 
 ## 示例
 
-- [示例项目（PureAdmin）](https://mangocrisp.top/pureadmin)（访问不了就是服务器过期了...没续费，请将前端下载下来查看效果）
+- 前端示例：[vue-pure-admin（spring-taybct 分支）](https://gitee.com/mangocrisp/vue-pure-admin/tree/spring-taybct/)（纯前端项目，拉取后本地启动）
 
 > 本项目为纯后端项目，以上展示的前端界面是 [vue-pure-admin（Mango Crisp）](https://github.com/mangocrisp/vue-pure-admin) 基于本项目
 > 和 [vue-pure-admin](https://gitee.com/pure-admin/vue-pure-admin) 开发的前端示例项目
 
-## JavaDoc 口文档
+## JavaDoc 接口文档
 
-<a href="https://mangocrisp.top/javadoc/spring-taybct-tools-doc/index.html" target="_blank" >spring-taybct-tools 接口文档</a>（访问不了就是服务器过期了...没续费，文档过大，也无法上传 github，请自行生成 javadoc 文档查看）
+<a href="https://mangocrisp.github.io/javadoc/spring-taybct-tools-doc/index.html" target="_blank">spring-taybct-tools 接口文档</a>
 
-<a href="https://mangocrisp.top/javadoc/spring-taybct-doc/index.html" target="_blank" >spring-taybct 接口文档</a>（访问不了就是服务器过期了...没续费，文档过大，也无法上传 github，请自行生成 javadoc 文档查看）
+<a href="https://mangocrisp.github.io/javadoc/spring-taybct-cloud-doc/index.html" target="_blank">spring-taybct-cloud 接口文档</a>
 
 ### 仓库模板
 
@@ -71,7 +71,7 @@ OnlyOffice 文档编辑器
 
 ### 本地创建
 
-[快速开始](https://mangocrisp.top/code/taybct/3.5.x/get-started/)（访问不了就是服务器过期了...没续费，可以尝试访问 github 网站[快速开始](https://mangocrisp.github.io/code/taybct/3.5.x/get-started/))
+[5 分钟 Quickstart](https://mangocrisp.github.io/code/taybct/3.5.x/get-started/quickstart.html) ｜ [快速开始](https://mangocrisp.github.io/code/taybct/3.5.x/get-started/)
 
 ### Fork 本仓库
 
@@ -120,7 +120,7 @@ java.base/java.lang.reflect=ALL-UNNAMED
 
 4. 访问 [http://localhost:9102/pureadmin/index.html](http://localhost:9102/pureadmin/index.html) （网关模块的端口默认是9102）
 
-### 本地开发 CLI（init / run / verify）
+### 本地开发 CLI（init / run / verify / doctor / upgrade / handover）
 
 前提：已安装 JDK 21、Maven（或项目自带 gradlew）、Python 3.9+ 与 Docker Desktop。
 
@@ -129,11 +129,16 @@ python taybct.py init            # 启动 docker-compose 中间件 + 导入 Naco
 python taybct.py run             # 构建并后台启动（cloud 默认 4 个核心模块；--modules 可选子集）
 python taybct.py run --stop      # 停止 run 启动的进程
 python taybct.py verify          # 提交前校验（规约 / 同包同名 / 版本一致 / compose 与兼容矩阵 / 证书密钥）
+python taybct.py doctor          # 只读体检（环境 / 规约 / 中间件 / 端口 / 密钥；--deep 探测连通性，--json 机器可读）
+python taybct.py upgrade --to 3.5.8 --dry-run  # 升级框架版本预演（去掉 --dry-run 应用；修改前自动备份到 .taybct/backup/）
+python taybct.py handover        # 生成交付说明 HANDOVER.md（--zip 同时打包报告与 handover.json）
 python taybct.py keys status     # 查看证书/密钥是否仍为脚手架公开默认值
 python taybct.py keys rotate     # 重新生成项目专属证书/密钥并重置 sys_user 密码
 python taybct.py images save     # 导出中间件镜像为离线 tar（默认 .taybct/images/，不入库）
 python taybct.py images load     # 导入离线镜像 tar
 ```
+
+- 体检 / 升级 / 交付：`doctor` 只读检查环境、规约、中间件容器与端口占用、证书密钥并给出修复建议（`--deep` 额外探测运行中的 Nacos / PostgreSQL / Redis，`--strict` 把 WARN 视为失败）；`upgrade --to <x.y.z>` 升级当前版本线内的框架版本（同步 pom / gradle 版本与 spec 元数据、输出目标版本 migrations / manualConfirm，修改前备份到 `.taybct/backup/`，breaking 或降级需 `--force`）；`handover` 生成不含密钥明文的交付说明 `HANDOVER.md`（`--zip` 打包报告与 `handover.json`）。
 
 - `init` 读取 `spec/framework-spec.json` 与 `docker-compose.yml`；cloud 通过 Nacos 3.x 管理 API 导入 `_ini/nacos/nacos-config.zip`（命名空间 `taybct-3-5-x`、分组 `dev`）。Nacos 3.1.0 控制台在 `http://127.0.0.1:8080`（`nacos / nacos`），OpenAPI 端口为 `8848`。
 - 端口冲突自动重映射：中间件默认宿主机端口（Nacos 8848/9848/8080、PostgreSQL 5432、Redis 6379、RabbitMQ 5672/15672、Elasticsearch 9200、Logstash 9600、RustFS 19000/19001）被本机其他服务占用时，`init` 不再复用未知服务，而是改用空闲宿主机端口启动容器（Nacos 主端口与 gRPC 按 +1000 成对选择），映射写入 `.taybct/ports.json`，后续 `init`/`run` 自动沿用。导入 Nacos 的中间件端口配置会同步改写，`run` 自动注入 Nacos 地址与 Redis/MQ/ES/RustFS 端口参数；也可手动用 `TAYBCT_POSTGRES_PORT`、`TAYBCT_REDIS_PORT` 等环境变量覆盖 compose 宿主机端口。
