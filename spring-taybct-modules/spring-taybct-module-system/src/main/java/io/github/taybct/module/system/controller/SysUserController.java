@@ -96,7 +96,8 @@ public class SysUserController implements BaseController<SysUser, ISysUserServic
     /**
      * 分页查询用户
      *
-     * @param params 所有参数
+     * @param dto 查询条件
+     * @param pagination 分页参数
      * @return {@code R<IPage<SysUser>>}
      * @author xijieyin <br> 2022/8/5 21:32
      * @since 1.0.0
